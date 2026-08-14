@@ -1,3 +1,11 @@
+import sys
+import os
+
+if hasattr(sys, '_MEIPASS'):
+    sys.path.append(sys._MEIPASS)
+else:
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+
 import pygame as pg
 from src.astar.astar import AStar, Node
 from src.game.npc import NPC

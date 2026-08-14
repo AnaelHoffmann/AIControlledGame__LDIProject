@@ -1,10 +1,13 @@
 import pygame as pg
 import math
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 class NPC(pg.sprite.Sprite):
     def __init__(self, x: float, y: float):
         super().__init__()
-        self.image = pg.image.load("src/assets/aida.png").convert_alpha()
+        self.image = pg.image.load(BASE_DIR / "assets" / "aida.png").convert_alpha()
         self.image = pg.transform.scale(self.image, (self.image.get_width() * 1.5, self.image.get_height() * 1.5))
         self.rect = pg.Rect(x, y, 24, 16)
         self.image_rect = self.image.get_rect()
